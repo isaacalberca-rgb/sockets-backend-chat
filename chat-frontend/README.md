@@ -69,9 +69,3 @@ src/
 4. Recargar las ventanas y verificar que el historial persiste.
 5. Desconectar una ventana, enviar desde la otra y reconectar para recuperar el mensaje por REST.
 6. Enviar con Postman mientras la otra ventana está conectada y comprobar `message:new`.
-
-## Informe y evidencias
-
-El informe completo del frontend, con la matriz de 16 pruebas E2E y las capturas de las dos ventanas, la persistencia, la reconexión y el HTTP 403, está en [`../docs/INFORME_FRONTEND.md`](../docs/INFORME_FRONTEND.md).
-
-Los logs y las imágenes están en [`../docs/evidencias/frontend/`](../docs/evidencias/frontend/).
