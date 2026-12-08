@@ -1,5 +1,7 @@
 # Chat en tiempo real con arquitectura MVC
 
+> **Entrega de la práctica:** consulta [ENTREGA.md](ENTREGA.md) para acceder a los [informes](docs/README.md) y a las evidencias de backend y frontend.
+
 **Guía de laboratorio para el estudiante**
 
 Nombre: __________________________________  Curso: ______________
