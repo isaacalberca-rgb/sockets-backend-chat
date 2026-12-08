@@ -1,0 +1,366 @@
+{
+  "info": {
+    "name": "Chat Backend - Laboratorio",
+    "description": "Colección de pruebas para la API REST del backend de chat. Ejecuta las solicitudes en orden: los scripts guardan tokens e identificadores en variables de colección.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "tokenJunior", "value": "" },
+    { "key": "tokenAna", "value": "" },
+    { "key": "tokenTercero", "value": "" },
+    { "key": "userIdJunior", "value": "" },
+    { "key": "userIdAna", "value": "" },
+    { "key": "userIdTercero", "value": "" },
+    { "key": "conversationId", "value": "" },
+    { "key": "nextCursor", "value": "" },
+    { "key": "messageId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Salud",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200 y status ok', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().status).to.eql('ok');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrar Junior",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Junior\",\n  \"email\": \"junior@example.com\",\n  \"password\": \"Prueba12345\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201 con user y token', () => {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.user.password).to.be.undefined;",
+              "  pm.collectionVariables.set('tokenJunior', data.token);",
+              "  pm.collectionVariables.set('userIdJunior', data.user.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrar Ana",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"ana@example.com\",\n  \"password\": \"Prueba12345\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201 con user y token', () => {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.collectionVariables.set('tokenAna', data.token);",
+              "  pm.collectionVariables.set('userIdAna', data.user.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrar tercer usuario",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Tercero\",\n  \"email\": \"tercero@example.com\",\n  \"password\": \"Prueba12345\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201 con user y token', () => {",
+              "  pm.response.to.have.status(201);",
+              "  const data = pm.response.json();",
+              "  pm.collectionVariables.set('tokenTercero', data.token);",
+              "  pm.collectionVariables.set('userIdTercero', data.user.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login Junior",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"junior@example.com\",\n  \"password\": \"Prueba12345\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200 con token', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.collectionVariables.set('tokenJunior', pm.response.json().token);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listar usuarios",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{tokenJunior}}" }],
+        "url": "{{baseUrl}}/api/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200 sin contraseñas y sin el propio usuario', () => {",
+              "  pm.response.to.have.status(200);",
+              "  const users = pm.response.json();",
+              "  pm.expect(users.every((user) => user.password === undefined)).to.be.true;",
+              "  pm.expect(users.some((user) => user.id === pm.collectionVariables.get('userIdJunior'))).to.be.false;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear conversación",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenJunior}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Chat de laboratorio\",\n  \"memberIds\": [\"{{userIdAna}}\"]\n}"
+        },
+        "url": "{{baseUrl}}/api/conversations"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201 con dos participantes', () => {",
+              "  pm.response.to.have.status(201);",
+              "  const conversation = pm.response.json();",
+              "  pm.expect(conversation.members.length).to.eql(2);",
+              "  pm.collectionVariables.set('conversationId', conversation.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listar conversaciones",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{tokenJunior}}" }],
+        "url": "{{baseUrl}}/api/conversations"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200 e incluye la conversación creada', () => {",
+              "  pm.response.to.have.status(200);",
+              "  const chats = pm.response.json();",
+              "  pm.expect(chats.some((chat) => chat.id === pm.collectionVariables.get('conversationId'))).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enviar mensaje (REST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenJunior}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Hola Ana, mensaje de prueba\"\n}"
+        },
+        "url": "{{baseUrl}}/api/conversations/{{conversationId}}/messages"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201 y sender desde el token', () => {",
+              "  pm.response.to.have.status(201);",
+              "  const message = pm.response.json();",
+              "  pm.expect(message.sender.id).to.eql(pm.collectionVariables.get('userIdJunior'));",
+              "  pm.collectionVariables.set('messageId', message.id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Historial",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{tokenJunior}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/messages?limit=30",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "conversations", "{{conversationId}}", "messages"],
+          "query": [{ "key": "limit", "value": "30" }]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200 con messages y nextCursor', () => {",
+              "  pm.response.to.have.status(200);",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.messages).to.be.an('array');",
+              "  pm.collectionVariables.set('nextCursor', data.nextCursor || '');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Historial paginado (before)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{tokenJunior}}" }],
+        "url": {
+          "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/messages?limit=2&before={{nextCursor}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "conversations", "{{conversationId}}", "messages"],
+          "query": [
+            { "key": "limit", "value": "2" },
+            { "key": "before", "value": "{{nextCursor}}" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200 sin repetir IDs de la página siguiente', () => {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().messages.length).to.be.at.most(2);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mensaje sin token (401)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('401', () => pm.response.to.have.status(401));"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Historial con usuario ajeno (403)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenTercero}}" }
+        ],
+        "url": "{{baseUrl}}/api/conversations/{{conversationId}}/messages"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('403', () => pm.response.to.have.status(403));"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enviar con usuario ajeno (403)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{tokenTercero}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Este mensaje no debe guardarse\"\n}"
+        },
+        "url": "{{baseUrl}}/api/conversations/{{conversationId}}/messages"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": ["pm.test('403', () => pm.response.to.have.status(403));"]
+          }
+        }
+      ]
+    }
+  ]
+}
