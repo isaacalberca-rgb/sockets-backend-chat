@@ -90,3 +90,14 @@ No se incluyen tokens, contraseñas ni el contenido de `.env` en este informe.
 ## 5. Conclusión
 
 El backend cumple el recorrido completo de un mensaje: el cliente se autentica con JWT, la solicitud REST o el evento Socket.IO llega al controlador, el servicio verifica la pertenencia, Prisma persiste el mensaje en PostgreSQL y los participantes conectados reciben `message:new` en sus salas de usuario. Las pruebas cubren además los casos de error y seguridad exigidos por el laboratorio.
+
+## 6. Evidencias de la ejecución final
+
+El 8 de diciembre de 2026 se volvió a ejecutar la verificación completa: **21/21 pruebas correctas** y `bun check` sin errores. Los logs actualizados están en:
+
+- [`../docs/evidencias/backend/verify.log`](../docs/evidencias/backend/verify.log)
+- [`../docs/evidencias/backend/check.log`](../docs/evidencias/backend/check.log)
+- [`../docs/evidencias/backend/health.json`](../docs/evidencias/backend/health.json)
+- [`../docs/evidencias/backend/docker-compose-ps.log`](../docs/evidencias/backend/docker-compose-ps.log)
+
+El informe resumido de la entrega, con la integración del frontend, está en [`../docs/INFORME_BACKEND.md`](../docs/INFORME_BACKEND.md).

@@ -1,0 +1,2 @@
+﻿NAME                      IMAGE         COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+chat-backend-postgres-1   postgres:17   "docker-entrypoint.sÔÇª"   postgres   34 minutes ago   Up 34 minutes (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp

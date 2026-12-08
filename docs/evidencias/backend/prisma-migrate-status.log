@@ -1,0 +1,8 @@
+Loaded Prisma config from prisma.config.js.
+
+Prisma schema loaded from prisma\schema.prisma.
+Datasource "db": PostgreSQL database "chat_db", schema "public" at "localhost:5433"
+
+1 migration found in prisma/migrations
+
+Database schema is up to date!

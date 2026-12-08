@@ -1,0 +1,23 @@
+﻿PASS  Registro devuelve 201 con user y token
+PASS  Correo duplicado devuelve 409 sin crear usuario
+PASS  Contrase├▒a incorrecta devuelve 401
+PASS  Login correcto devuelve 200 con token
+PASS  Token ausente o inv├ílido devuelve 401
+PASS  GET /users excluye al usuario autenticado y no expone contrase├▒as
+PASS  Conversaci├│n con un solo participante devuelve 400
+PASS  Crear conversaci├│n devuelve 201, deduplica participantes e incluye al creador
+PASS  Cada usuario solo lista sus conversaciones
+PASS  POST de mensaje devuelve 201, recorta el texto y toma senderId del token
+PASS  Mensaje vac├¡o o demasiado largo devuelve 400
+PASS  Usuario ajeno recibe 403 al leer y al escribir
+PASS  Socket.IO rechaza conexiones sin token o con token inv├ílido
+PASS  Ambos participantes conectan por Socket.IO
+PASS  message:send guarda el mensaje y confirma con ok
+PASS  message:new llega al emisor y al receptor
+PASS  El env├¡o por REST emite message:new a los conectados
+PASS  Evento de usuario ajeno se rechaza y no inserta
+PASS  Mensaje enviado durante una desconexi├│n se recupera por REST
+PASS  Paginaci├│n devuelve p├íginas cronol├│gicas sin repetir IDs
+PASS  Cursor de otra conversaci├│n devuelve 400
+
+Resultado: 21 pruebas correctas, 0 fallidas
